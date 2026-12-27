@@ -1,0 +1,60 @@
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+ctx.lineWidth = 5;
+ctx.lineCap = 'round';
+ctx.lineJoin = 'round';
+
+
+/* DRAWING ON CANVAS WITH PEN */
+let isDrawing = false;
+
+canvas.addEventListener('mousedown', (event) => {
+    isDrawing = true;
+    const x = event.offsetX;
+    const y = event.offsetY;
+
+    ctx.beginPath();
+    ctx.arc(x,y, (ctx.lineWidth/2), 0, 2*Math.PI);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(x,y);
+});
+
+window.addEventListener('mouseup', () => {
+    isDrawing = false;
+});
+
+canvas.addEventListener('mousemove', (event) => {
+    const x = event.offsetX;
+    const y = event.offsetY;
+
+
+    if (isDrawing) {
+        ctx.lineTo(x,y);
+        ctx.stroke();
+
+    }
+})
+
+let currentTool = 'pen';
+
+const penButton = document.getElementById('pen');
+const fillButton = document.getElementById('fill');
+const eraserButton = document.getElementById('eraser');
+
+penButton.addEventListener('click', () => {
+    currentTool = 'pen';
+    console.log(currentTool);
+});
+
+fillButton.addEventListener('click', () => {
+    currentTool = 'fill';
+    console.log(currentTool);
+});
+
+eraserButton.addEventListener('click', () => {
+    currentTool = 'eraser';
+    console.log(currentTool);
+});
+
+
