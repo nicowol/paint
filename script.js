@@ -36,25 +36,29 @@ canvas.addEventListener('mousemove', (event) => {
     }
 })
 
+/* TOOL BAR SELECTION */
 let currentTool = 'pen';
 
 const penButton = document.getElementById('pen');
 const fillButton = document.getElementById('fill');
 const eraserButton = document.getElementById('eraser');
 
+
 penButton.addEventListener('click', () => {
     currentTool = 'pen';
-    console.log(currentTool);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.lineWidth = 5;
 });
 
 fillButton.addEventListener('click', () => {
     currentTool = 'fill';
-    console.log(currentTool);
 });
 
 eraserButton.addEventListener('click', () => {
     currentTool = 'eraser';
-    console.log(currentTool);
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.lineWidth = 20;
+
 });
 
 
