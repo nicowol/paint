@@ -47,7 +47,8 @@ const eraserButton = document.getElementById('eraser');
 penButton.addEventListener('click', () => {
     currentTool = 'pen';
     ctx.globalCompositeOperation = 'source-over';
-    ctx.lineWidth = 5;
+    ctx.lineWidth = Number(brushSize.value);
+    
 });
 
 fillButton.addEventListener('click', () => {
@@ -57,8 +58,22 @@ fillButton.addEventListener('click', () => {
 eraserButton.addEventListener('click', () => {
     currentTool = 'eraser';
     ctx.globalCompositeOperation = 'destination-out';
-    ctx.lineWidth = 20;
+    ctx.lineWidth = Number(brushSize.value);
 
+});
+
+/* COLOR PICKER AND BRUSH SIZE */
+const color = document.getElementById('color-select');
+const brushSize = document.getElementById('brush-size');
+
+color.addEventListener('input', () => {
+    ctx.strokeStyle = color.value;
+    ctx.fillStyle = color.value;
+});
+
+brushSize.addEventListener('input', () => {
+    ctx.lineWidth = Number(brushSize.value); 
+    
 });
 
 
