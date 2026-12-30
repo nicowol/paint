@@ -18,6 +18,10 @@ canvas.addEventListener('mousedown', (event) => {
     ctx.fill();
     ctx.beginPath();
     ctx.moveTo(x,y);
+
+    ctx.strokeStyle = color.value;
+    ctx.fillStyle = color.value;
+    ctx.lineWidth = Number(brushSize.value); 
 });
 
 window.addEventListener('mouseup', () => {
@@ -66,14 +70,6 @@ eraserButton.addEventListener('click', () => {
 const color = document.getElementById('color-select');
 const brushSize = document.getElementById('brush-size');
 
-color.addEventListener('input', () => {
-    ctx.strokeStyle = color.value;
-    ctx.fillStyle = color.value;
-});
 
-brushSize.addEventListener('input', () => {
-    ctx.lineWidth = Number(brushSize.value); 
-    
-});
 
 
